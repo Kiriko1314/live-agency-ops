@@ -149,3 +149,5 @@ cd frontend && npm install && npm run dev                         # 8081，接�
 ## 六、许可与致谢
 
 基于 [RuoYi-Vue-Plus](https://gitee.com/dromara/RuoYi-Vue-Plus)（MIT）与 [plus-ui](https://gitee.com/JavaLionLi/plus-ui) 构建，脚手架部分版权归 dromara 原作者；`ruoyi-business` 模块、前端 `views/business`、`database/` 为本项目独立实现。本项目是本科毕业设计课题，但按真实机构运营流程设计，数据全部为合成种子数据，不含任何真实机构、主播或用户信息。
+
+**关于许可**：本仓库公开托管，仅用于个人作品集展示，**未授予任何开源许可**。除 `backend/LICENSE` 与 `frontend/LICENSE` 所覆盖的上游脚手架部分（MIT）外，本项目自研代码的著作权归作者所有，未经许可不得再分发、转让或用于商业用途。This repository is public for portfolio purposes only; no open-source license is granted for the code written in this project.
