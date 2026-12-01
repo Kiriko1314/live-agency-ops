@@ -100,8 +100,8 @@ sa-token:
   is-concurrent: true
   # 在多人登录同一账号时，是否共用一个token (为true时所有登录共用一个token, 为false时每次登录新建一个token)
   is-share: false
-  # jwt秘钥
-  jwt-secret-key: abcdefghijklmnopqrstuvwxyz
+  # jwt秘钥（默认值保持现串，部署时用环境变量 JWT_SECRET_KEY 注入随机串）
+  jwt-secret-key: ${JWT_SECRET_KEY:abcdefghijklmnopqrstuvwxyz}
 
 # security配置
 security:
