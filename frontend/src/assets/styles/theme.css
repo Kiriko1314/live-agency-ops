@@ -1,0 +1,454 @@
+/* ============================================================
+   直播机构运营管理系统 · 设计令牌（5 套渐变主题）
+   语义三色纪律：违规=红 --rose、亮点=金 --gold、结构=随主题 --accent
+   切换时：底色 / 面板 / 强调色 / 渐变 / 光晕 一起变
+   映射到 Element Plus --el-* 变量，让组件库整体换肤
+   ============================================================ */
+
+/* ---------- 主题 1：海军青（默认，深色） ---------- */
+html[data-theme='cyan'] {
+  --bg: #06101d;
+  --grid: rgba(34, 113, 180, 0.07);
+  --panel: #0c1726;
+  --panel2: #0c1929;
+  --header: rgba(8, 20, 33, 0.92);
+  --hdr-border: rgba(125, 211, 252, 0.15);
+  --side-bg: rgba(6, 16, 29, 0.55);
+  --side-hover: rgba(15, 23, 42, 0.5);
+  --text: #f8fafc;
+  --sub: #cbd5e1;
+  --mut: #94a3b8;
+  --faint: #64748b;
+  --line: #1e293b;
+  --line-soft: rgba(51, 65, 85, 0.7);
+  --input-bg: rgba(2, 6, 23, 0.5);
+  --input-border: #334155;
+  --input-ph: #475569;
+  --chip-bg: #0f172a;
+  --chip-border: #334155;
+  --accent: #22d3ee;
+  --accent-t: #67e8f9;
+  --a10: rgba(34, 211, 238, 0.1);
+  --a25: rgba(34, 211, 238, 0.25);
+  --a40: rgba(34, 211, 238, 0.4);
+  --glow: rgba(103, 232, 249, 0.9);
+  --c1: #22d3ee;
+  --c2: #3b82f6;
+  --c3: #8b5cf6;
+  --c1t: rgba(34, 211, 238, 0.16);
+  --c2t: rgba(59, 130, 246, 0.14);
+  --c3t: rgba(139, 92, 246, 0.13);
+  --acc-grad: linear-gradient(135deg, #22d3ee, #3b82f6 52%, #8b5cf6);
+  --rose: #fb7185;
+  --rose-t: #fda4af;
+  --rose-bg: rgba(251, 113, 133, 0.12);
+  --glow-rose: rgba(253, 164, 175, 0.9);
+  --blue: #60a5fa;
+  --emerald: #34d399;
+  --gold: #e7b93c;
+  --gold-t: #f0c75a;
+  --gold-bg: rgba(231, 185, 60, 0.12);
+  --orange: #fb923c;
+
+  /* Element Plus 映射（深色） */
+  --el-color-primary: var(--accent);
+  --el-color-primary-light-3: var(--a40);
+  --el-color-primary-light-5: var(--a25);
+  --el-color-primary-light-7: var(--a10);
+  --el-color-primary-light-8: rgba(34, 211, 238, 0.08);
+  --el-color-primary-light-9: rgba(34, 211, 238, 0.05);
+  --el-color-primary-dark-2: #67e8f9;
+  --el-bg-color: var(--panel);
+  --el-bg-color-page: var(--bg);
+  --el-bg-color-overlay: var(--panel2);
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--sub);
+  --el-text-color-secondary: var(--mut);
+  --el-text-color-placeholder: var(--faint);
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line-soft);
+  --el-border-color-lighter: var(--line-soft);
+  --el-fill-color-blank: var(--input-bg);
+  --el-fill-color: var(--chip-bg);
+  --el-fill-color-light: var(--chip-bg);
+  --el-mask-color: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 主题 2：深林翡翠（深色） ---------- */
+html[data-theme='forest'] {
+  --bg: #07120d;
+  --grid: rgba(16, 185, 129, 0.06);
+  --panel: #0b1a13;
+  --panel2: #102118;
+  --header: rgba(8, 17, 13, 0.93);
+  --hdr-border: rgba(52, 211, 153, 0.16);
+  --side-bg: rgba(7, 18, 13, 0.55);
+  --side-hover: rgba(18, 30, 24, 0.6);
+  --text: #f2f7f4;
+  --sub: #c4d3cb;
+  --mut: #8ba398;
+  --faint: #5d7269;
+  --line: #1b2a23;
+  --line-soft: rgba(27, 42, 35, 0.75);
+  --input-bg: rgba(0, 0, 0, 0.3);
+  --input-border: #203128;
+  --input-ph: #42564c;
+  --chip-bg: #0e1a14;
+  --chip-border: #203128;
+  --accent: #34d399;
+  --accent-t: #6ee7b7;
+  --a10: rgba(52, 211, 153, 0.1);
+  --a25: rgba(52, 211, 153, 0.25);
+  --a40: rgba(52, 211, 153, 0.4);
+  --glow: rgba(52, 211, 153, 0.9);
+  --c1: #14b8a6;
+  --c2: #10b981;
+  --c3: #84cc16;
+  --c1t: rgba(20, 184, 166, 0.16);
+  --c2t: rgba(16, 185, 129, 0.14);
+  --c3t: rgba(132, 204, 22, 0.11);
+  --acc-grad: linear-gradient(135deg, #14b8a6, #10b981 52%, #84cc16);
+  --rose: #fb7185;
+  --rose-t: #fda4af;
+  --rose-bg: rgba(251, 113, 133, 0.12);
+  --glow-rose: rgba(253, 164, 175, 0.9);
+  --blue: #60a5fa;
+  --emerald: #34d399;
+  --gold: #e7b93c;
+  --gold-t: #f0c75a;
+  --gold-bg: rgba(231, 185, 60, 0.12);
+  --orange: #fb923c;
+
+  --el-color-primary: var(--accent);
+  --el-color-primary-light-3: var(--a40);
+  --el-color-primary-light-5: var(--a25);
+  --el-color-primary-light-7: var(--a10);
+  --el-color-primary-light-8: rgba(52, 211, 153, 0.08);
+  --el-color-primary-light-9: rgba(52, 211, 153, 0.05);
+  --el-color-primary-dark-2: #6ee7b7;
+  --el-bg-color: var(--panel);
+  --el-bg-color-page: var(--bg);
+  --el-bg-color-overlay: var(--panel2);
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--sub);
+  --el-text-color-secondary: var(--mut);
+  --el-text-color-placeholder: var(--faint);
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line-soft);
+  --el-border-color-lighter: var(--line-soft);
+  --el-fill-color-blank: var(--input-bg);
+  --el-fill-color: var(--chip-bg);
+  --el-fill-color-light: var(--chip-bg);
+  --el-mask-color: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 主题 3：初号机（紫 + 荧光绿，深色） ---------- */
+html[data-theme='eva01'] {
+  --bg: #0f0a1c;
+  --grid: rgba(139, 92, 246, 0.06);
+  --panel: #171129;
+  --panel2: #1a1430;
+  --header: rgba(15, 10, 28, 0.93);
+  --hdr-border: rgba(168, 85, 247, 0.2);
+  --side-bg: rgba(15, 10, 28, 0.55);
+  --side-hover: rgba(30, 24, 50, 0.6);
+  --text: #f6f4fb;
+  --sub: #d4cfe2;
+  --mut: #9b93b0;
+  --faint: #6b6480;
+  --line: #2a2440;
+  --line-soft: rgba(42, 36, 64, 0.75);
+  --input-bg: rgba(0, 0, 0, 0.3);
+  --input-border: #2b2545;
+  --input-ph: #4d4666;
+  --chip-bg: #1a1430;
+  --chip-border: #2b2545;
+  --accent: #a855f7;
+  --accent-t: #c4b5fd;
+  --a10: rgba(168, 85, 247, 0.1);
+  --a25: rgba(168, 85, 247, 0.25);
+  --a40: rgba(168, 85, 247, 0.4);
+  --glow: rgba(192, 132, 252, 0.9);
+  --c1: #a855f7;
+  --c2: #7c3aed;
+  --c3: #4ade80;
+  --c1t: rgba(168, 85, 247, 0.17);
+  --c2t: rgba(124, 58, 237, 0.14);
+  --c3t: rgba(74, 222, 128, 0.13);
+  --acc-grad: linear-gradient(135deg, #a855f7, #7c3aed 48%, #4ade80);
+  --rose: #fb7185;
+  --rose-t: #fda4af;
+  --rose-bg: rgba(251, 113, 133, 0.12);
+  --glow-rose: rgba(253, 164, 175, 0.9);
+  --blue: #60a5fa;
+  --emerald: #34d399;
+  --gold: #e7b93c;
+  --gold-t: #f0c75a;
+  --gold-bg: rgba(231, 185, 60, 0.12);
+  --orange: #fb923c;
+
+  --el-color-primary: var(--accent);
+  --el-color-primary-light-3: var(--a40);
+  --el-color-primary-light-5: var(--a25);
+  --el-color-primary-light-7: var(--a10);
+  --el-color-primary-light-8: rgba(168, 85, 247, 0.08);
+  --el-color-primary-light-9: rgba(168, 85, 247, 0.05);
+  --el-color-primary-dark-2: #c4b5fd;
+  --el-bg-color: var(--panel);
+  --el-bg-color-page: var(--bg);
+  --el-bg-color-overlay: var(--panel2);
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--sub);
+  --el-text-color-secondary: var(--mut);
+  --el-text-color-placeholder: var(--faint);
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line-soft);
+  --el-border-color-lighter: var(--line-soft);
+  --el-fill-color-blank: var(--input-bg);
+  --el-fill-color: var(--chip-bg);
+  --el-fill-color-light: var(--chip-bg);
+  --el-mask-color: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 主题 4：二号机（橙 + 红，深色） ---------- */
+html[data-theme='eva02'] {
+  --bg: #150a0c;
+  --grid: rgba(228, 0, 43, 0.06);
+  --panel: #1c0e12;
+  --panel2: #211015;
+  --header: rgba(21, 10, 12, 0.93);
+  --hdr-border: rgba(255, 127, 39, 0.2);
+  --side-bg: rgba(21, 10, 12, 0.55);
+  --side-hover: rgba(40, 20, 24, 0.6);
+  --text: #fdf6f4;
+  --sub: #e0ccc8;
+  --mut: #b3928c;
+  --faint: #7a615c;
+  --line: #33201e;
+  --line-soft: rgba(51, 32, 30, 0.75);
+  --input-bg: rgba(0, 0, 0, 0.3);
+  --input-border: #3a2320;
+  --input-ph: #5c4038;
+  --chip-bg: #241316;
+  --chip-border: #3a2320;
+  --accent: #ff7f27;
+  --accent-t: #ffb38a;
+  --a10: rgba(255, 127, 39, 0.1);
+  --a25: rgba(255, 127, 39, 0.25);
+  --a40: rgba(255, 127, 39, 0.4);
+  --glow: rgba(255, 140, 66, 0.9);
+  --c1: #e4002b;
+  --c2: #ff7f27;
+  --c3: #ffd166;
+  --c1t: rgba(228, 0, 43, 0.16);
+  --c2t: rgba(255, 127, 39, 0.14);
+  --c3t: rgba(255, 209, 102, 0.12);
+  --acc-grad: linear-gradient(135deg, #e4002b, #ff7f27 52%, #ffd166);
+  --rose: #fb7185;
+  --rose-t: #fda4af;
+  --rose-bg: rgba(251, 113, 133, 0.12);
+  --glow-rose: rgba(253, 164, 175, 0.9);
+  --blue: #60a5fa;
+  --emerald: #34d399;
+  --gold: #e7b93c;
+  --gold-t: #f0c75a;
+  --gold-bg: rgba(231, 185, 60, 0.12);
+  --orange: #fb923c;
+
+  --el-color-primary: var(--accent);
+  --el-color-primary-light-3: var(--a40);
+  --el-color-primary-light-5: var(--a25);
+  --el-color-primary-light-7: var(--a10);
+  --el-color-primary-light-8: rgba(255, 127, 39, 0.08);
+  --el-color-primary-light-9: rgba(255, 127, 39, 0.05);
+  --el-color-primary-dark-2: #ffb38a;
+  --el-bg-color: var(--panel);
+  --el-bg-color-page: var(--bg);
+  --el-bg-color-overlay: var(--panel2);
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--sub);
+  --el-text-color-secondary: var(--mut);
+  --el-text-color-placeholder: var(--faint);
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line-soft);
+  --el-border-color-lighter: var(--line-soft);
+  --el-fill-color-blank: var(--input-bg);
+  --el-fill-color: var(--chip-bg);
+  --el-fill-color-light: var(--chip-bg);
+  --el-mask-color: rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- 主题 5：零号机（白 + 蓝，浅色） ---------- */
+html[data-theme='eva00'] {
+  --bg: #f4f6fa;
+  --grid: rgba(29, 68, 108, 0.05);
+  --panel: #ffffff;
+  --panel2: #f8fafd;
+  --header: #ffffff;
+  --hdr-border: rgba(29, 68, 108, 0.14);
+  --side-bg: #fbfcfe;
+  --side-hover: #eef1f6;
+  --text: #1a2333;
+  --sub: #46526b;
+  --mut: #74809a;
+  --faint: #9ba6ba;
+  --line: #e2e8f0;
+  --line-soft: rgba(203, 213, 225, 0.8);
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+  --input-ph: #94a3b8;
+  --chip-bg: #f1f5f9;
+  --chip-border: #cbd5e1;
+  --accent: #1d446c;
+  --accent-t: #2f6bb0;
+  --a10: rgba(29, 68, 108, 0.08);
+  --a25: rgba(29, 68, 108, 0.22);
+  --a40: rgba(29, 68, 108, 0.38);
+  --glow: rgba(29, 68, 108, 0.3);
+  --c1: #1d446c;
+  --c2: #2563eb;
+  --c3: #60a5fa;
+  --c1t: rgba(29, 68, 108, 0.09);
+  --c2t: rgba(37, 99, 235, 0.08);
+  --c3t: rgba(96, 165, 250, 0.09);
+  --acc-grad: linear-gradient(135deg, #1d446c, #2563eb 50%, #60a5fa);
+  --rose: #e5484d;
+  --rose-t: #b91c1c;
+  --rose-bg: rgba(229, 72, 77, 0.1);
+  --glow-rose: rgba(229, 72, 77, 0.3);
+  --blue: #3b82f6;
+  --emerald: #10b981;
+  --gold: #b98a2e;
+  --gold-t: #8a651e;
+  --gold-bg: rgba(185, 138, 46, 0.14);
+  --orange: #d97706;
+
+  --el-color-primary: var(--accent);
+  --el-color-primary-light-3: rgba(29, 68, 108, 0.55);
+  --el-color-primary-light-5: var(--a40);
+  --el-color-primary-light-7: var(--a25);
+  --el-color-primary-light-8: var(--a10);
+  --el-color-primary-light-9: rgba(29, 68, 108, 0.05);
+  --el-color-primary-dark-2: #2f6bb0;
+  --el-bg-color: var(--panel);
+  --el-bg-color-page: var(--bg);
+  --el-bg-color-overlay: var(--panel2);
+  --el-text-color-primary: var(--text);
+  --el-text-color-regular: var(--sub);
+  --el-text-color-secondary: var(--mut);
+  --el-text-color-placeholder: var(--faint);
+  --el-border-color: var(--line);
+  --el-border-color-light: var(--line-soft);
+  --el-border-color-lighter: var(--line-soft);
+  --el-fill-color-blank: var(--input-bg);
+  --el-fill-color: var(--chip-bg);
+  --el-fill-color-light: var(--chip-bg);
+  --el-mask-color: rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- 浅色菜单令牌：零号机下侧栏菜单改为米白/浅色，不再沿用深蓝黑 ---------- */
+html[data-theme='eva00'] {
+  --menuBg: #fbfcfe;
+  --menuColor: #46526b;
+  --menuActiveText: #1d446c;
+  --menuHover: #eef1f6;
+
+  --subMenuBg: #f6f8fc;
+  --subMenuActiveText: #1d446c;
+  --subMenuHover: #eef1f6;
+  --subMenuTitleHover: #eef1f6;
+}
+
+/* ---------- 极光网格背景（叠加在 body 上） ---------- */
+html[data-theme] body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(1100px 500px at 8% -10%, var(--c1t), transparent 60%),
+    radial-gradient(900px 520px at 100% 0%, var(--c2t), transparent 55%),
+    radial-gradient(1000px 600px at 50% 110%, var(--c3t), transparent 60%),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: auto, auto, auto, 44px 44px, 44px 44px;
+  background-attachment: fixed;
+}
+
+/* ---------- 渐变文字工具类 ---------- */
+.grad-text {
+  background-image: var(--acc-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---------- 通用语义色工具类 ---------- */
+.tx-rose { color: var(--rose); }
+.tx-gold { color: var(--gold); }
+.tx-accent { color: var(--accent); }
+
+/* ---------- 强调渐变上的文字色（logo 徽标用） ---------- */
+html[data-theme='cyan'] { --on: #03121f; }
+html[data-theme='forest'] { --on: #05130d; }
+html[data-theme='eva01'] { --on: #0f0a1c; }
+html[data-theme='eva02'] { --on: #150a0c; }
+html[data-theme='eva00'] { --on: #ffffff; }
+
+/* ---------- 驾驶舱补充令牌（Hero / 语义卡片 / 面板细节） ---------- */
+html {
+  --blue: #60a5fa;
+  --blue-t: #93c5fd;
+  --blue-bg: rgba(96, 165, 250, 0.1);
+  --blue-bd: rgba(147, 197, 253, 0.2);
+  --blue-g1: #142944;
+  --blue-g2: #0d1d35;
+  --glow-blue: rgba(147, 197, 253, 0.9);
+  --rose-g1: #3a1d35;
+  --rose-g2: #25182d;
+  --rose-bd: rgba(253, 164, 175, 0.2);
+  --emerald: #34d399;
+  --emerald-t: #6ee7b7;
+  --emerald-bg: rgba(52, 211, 153, 0.1);
+  --green-g1: #0d2b25;
+  --green-g2: #0b1d2e;
+  --green-bd: rgba(110, 231, 183, 0.2);
+  --glow-green: rgba(52, 211, 153, 0.9);
+  --orange-bg: rgba(251, 146, 60, 0.12);
+  --ph-bg: linear-gradient(180deg, rgba(15, 23, 42, 0.5), transparent);
+  --itm-hover: rgba(30, 41, 59, 0.5);
+  --adv-hover: rgba(148, 163, 184, 0.08);
+}
+html[data-theme='cyan'] { --hero1: #0b2436; --hero2: #101b37; }
+html[data-theme='forest'] { --hero1: #0a2418; --hero2: #0c1712; }
+html[data-theme='eva01'] { --hero1: #1c1233; --hero2: #12102a; }
+html[data-theme='eva02'] { --hero1: #2a1214; --hero2: #170d0f; }
+html[data-theme='eva00'] {
+  --hero1: #eef3fa;
+  --hero2: #e6ecf6;
+  --blue: #3b82f6;
+  --blue-t: #1d4ed8;
+  --blue-bg: rgba(59, 130, 246, 0.1);
+  --blue-bd: rgba(59, 130, 246, 0.22);
+  --blue-g1: #eff4ff;
+  --blue-g2: #e6edfb;
+  --rose-g1: #fff0f1;
+  --rose-g2: #fbe9ea;
+  --rose-bd: rgba(229, 72, 77, 0.22);
+  --emerald: #10b981;
+  --emerald-t: #047857;
+  --emerald-bg: rgba(16, 185, 129, 0.1);
+  --green-g1: #ecfdf5;
+  --green-g2: #e4f7ee;
+  --green-bd: rgba(16, 185, 129, 0.22);
+  --orange: #d97706;
+  --orange-bg: rgba(217, 119, 6, 0.12);
+  --ph-bg: linear-gradient(180deg, #f6f8fc, transparent);
+  --itm-hover: #f4f6fa;
+  --adv-hover: rgba(29, 68, 108, 0.06);
+}
+
+/* ===== 深色作战层：按主题派生，供作战室/驾驶舱使用 ===== */
+html[data-theme='cyan']   { --ops-bg:#081a2a; --ops-bg2:#0d2340; --ops-accent:#22d3ee; --ops-accent-t:#67e8f9; --ops-gold:#f5b942; --ops-rose:#fb7185; --ops-emerald:#34d399; }
+html[data-theme='forest'] { --ops-bg:#071a12; --ops-bg2:#0b2418; --ops-accent:#34d399; --ops-accent-t:#6ee7b7; --ops-gold:#f5b942; --ops-rose:#fb7185; --ops-emerald:#34d399; }
+html[data-theme='eva01']  { --ops-bg:#170f2e; --ops-bg2:#221a44; --ops-accent:#c084fc; --ops-accent-t:#d8b4fe; --ops-gold:#f5b942; --ops-rose:#fb7185; --ops-emerald:#4ade80; }
+html[data-theme='eva02']  { --ops-bg:#2a0f12; --ops-bg2:#3a1718; --ops-accent:#ff9f5a; --ops-accent-t:#ffd166; --ops-gold:#ffd166; --ops-rose:#ff5c5c; --ops-emerald:#4ade80; }
+html[data-theme='eva00']  { --ops-bg:#f6f8fc; --ops-bg2:#eef2f8; --ops-accent:#1d446c; --ops-accent-t:#2f6bb0; --ops-gold:#b98a2e; --ops-rose:#e5484d; --ops-emerald:#10b981; }

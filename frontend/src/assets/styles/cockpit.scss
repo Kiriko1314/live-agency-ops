@@ -1,0 +1,398 @@
+/* ============================================================
+   驾驶舱布局覆盖层：把若依默认外壳改造成原型「深色数据舱」风格
+   依赖 theme.css 的令牌；只改外壳，不动业务路由/菜单逻辑
+   ============================================================ */
+
+/* ---------- 侧栏 ---------- */
+#app .sidebar-container {
+  background: linear-gradient(180deg, var(--panel2), var(--panel)) !important;
+  border-right: 1px solid var(--line);
+  box-shadow: none !important;
+  /* 菜单/子菜单背景变量一律透明，避免 --input-bg 深色块叠在侧栏上（尤其浅色主题下变黑块） */
+  --el-menu-bg-color: transparent !important;
+  --el-menu-hover-bg-color: var(--side-hover) !important;
+}
+#app .sidebar-container .el-menu,
+#app .sidebar-container .el-menu--inline,
+#app .sidebar-container .el-sub-menu .el-menu {
+  background-color: transparent !important;
+}
+#app .sidebar-container .el-menu {
+  border-right: none;
+}
+#app .sidebar-container .el-scrollbar {
+  background: transparent;
+}
+
+/* 菜单项：原型左竖条 + 渐变选中，去掉若依圆角块 */
+#app .sidebar-container .el-menu-item,
+#app .sidebar-container .el-sub-menu__title,
+#app .sidebar-container .sub-menu-title-noDropdown {
+  height: 40px !important;
+  line-height: 40px !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border-left: 3px solid transparent;
+  color: var(--mut) !important;
+  font-size: 12.5px;
+  background-color: transparent !important;
+  transition: color .14s, background .14s, border-color .14s;
+}
+#app .sidebar-container .el-menu-item:hover,
+#app .sidebar-container .el-sub-menu__title:hover,
+#app .sidebar-container .sub-menu-title-noDropdown:hover,
+#app .sidebar-container .submenu-title-noDropdown:hover {
+  background-color: var(--side-hover) !important;
+  color: var(--sub) !important;
+}
+#app .sidebar-container .el-menu .el-menu-item.is-active,
+#app .sidebar-container .el-menu .sub-menu-title-noDropdown.is-active,
+#app .sidebar-container .el-menu .submenu-title-noDropdown.is-active {
+  background-color: transparent !important;
+  background-image: linear-gradient(90deg, var(--c1t), transparent 75%) !important;
+  border-left-color: var(--c2) !important;
+  color: var(--accent-t) !important;
+  font-weight: 600;
+}
+#app .sidebar-container .el-sub-menu.is-active > .el-sub-menu__title {
+  color: var(--accent-t) !important;
+}
+#app .sidebar-container .el-sub-menu .el-menu-item {
+  background-color: transparent !important;
+  min-width: 0 !important;
+}
+#app .sidebar-container .el-sub-menu .el-menu-item.is-active {
+  background-color: transparent !important;
+  background-image: linear-gradient(90deg, var(--c1t), transparent 75%) !important;
+  color: var(--accent-t) !important;
+}
+#app .sidebar-container .svg-icon {
+  color: inherit;
+}
+
+/* 侧栏 logo 区与顶栏同高 */
+#app .sidebar-container .sidebar-logo-container {
+  height: 64px !important;
+  line-height: 64px !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--line);
+}
+#app .sidebar-container .sidebar-logo-container .sidebar-title {
+  color: var(--text) !important;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+#app .sidebar-container .sidebar-logo-container .brand-logo {
+  width: 30px !important;
+  height: 30px !important;
+  margin-left: 10px !important;
+  margin-right: 8px !important;
+}
+
+/* ---------- 顶栏 ---------- */
+#app .navbar {
+  height: 64px !important;
+  background: var(--header) !important;
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hdr-border) !important;
+  box-shadow: none !important;
+}
+#app .fixed-header {
+  background: var(--header) !important;
+  box-shadow: none !important;
+  border-bottom: 1px solid var(--hdr-border);
+}
+#app .navbar .hamburger-container {
+  color: var(--mut);
+}
+#app .navbar .hamburger-container:hover {
+  background: var(--side-hover) !important;
+}
+#app .navbar .right-menu .right-menu-item {
+  color: var(--mut);
+}
+#app .navbar .right-menu .right-menu-item.hover-effect:hover {
+  background: var(--side-hover) !important;
+  color: var(--accent-t) !important;
+}
+
+/* 顶栏面包屑区（考勤式顶栏：折叠按钮 + 面包屑，无大 logo） */
+.navbar-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 10px;
+  min-width: 0;
+}
+.navbar-breadcrumb .el-breadcrumb__inner,
+.navbar-breadcrumb .el-breadcrumb__item {
+  color: var(--mut) !important;
+  font-weight: 400;
+  font-size: 12.5px;
+}
+.navbar-breadcrumb .el-breadcrumb__item:last-child .el-breadcrumb__inner {
+  color: var(--sub) !important;
+}
+
+/* 主题按钮 */
+.cockpit-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  border-radius: 10px;
+  padding: 5px 11px;
+  color: var(--text);
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color .2s;
+}
+.cockpit-theme-btn:hover {
+  border-color: var(--a40);
+}
+.cockpit-theme-btn .dots {
+  display: flex;
+  gap: 3px;
+}
+.cockpit-theme-btn .dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .2);
+}
+
+/* ---------- 主区 ---------- */
+#app .main-container {
+  background: transparent !important;
+}
+#app .app-main {
+  padding: 24px 32px;
+  background: transparent;
+}
+/* 顶栏加高到 64 后，修正固定头的内容偏移，避免内容被遮 */
+#app .fixed-header + .app-main {
+  padding-top: 64px;
+}
+#app .hasTagsView .fixed-header + .app-main {
+  padding-top: 98px;
+}
+
+/* ---------- 标签栏 ---------- */
+#app .tags-view-container {
+  background: transparent !important;
+  border-bottom: 1px solid var(--line) !important;
+  box-shadow: none !important;
+}
+#app .tags-view-container .tags-view-item {
+  background: var(--chip-bg) !important;
+  border: 1px solid var(--chip-border) !important;
+  color: var(--mut) !important;
+  border-radius: 8px !important;
+}
+#app .tags-view-container .tags-view-item.active {
+  background: var(--a10) !important;
+  border-color: var(--a40) !important;
+  color: var(--accent-t) !important;
+}
+#app .tags-view-container .tags-view-item.active::before {
+  background: var(--accent-t) !important;
+}
+
+/* ---------- 内容卡片 / 表格 融入数据舱 ---------- */
+#app .app-main .el-card {
+  background: linear-gradient(170deg, var(--panel2), var(--panel));
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+  color: var(--text);
+}
+#app .app-main .el-card__header {
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text);
+}
+#app .app-main .el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: var(--panel2);
+  --el-table-header-text-color: var(--faint);
+  --el-table-text-color: var(--sub);
+  --el-table-border-color: var(--line-soft);
+  --el-table-row-hover-bg-color: var(--side-hover);
+  background: transparent;
+}
+#app .app-main .el-table th.el-table__cell {
+  background: var(--panel2) !important;
+  color: var(--faint) !important;
+}
+
+/* ---------- 主题抽屉 + 圆形扩散 ---------- */
+.cockpit-tmask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .22s;
+  z-index: 2000;
+}
+.cockpit-tmask.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.cockpit-tdrawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 296px;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  box-shadow: -10px 0 34px rgba(0, 0, 0, .4);
+  transform: translateX(104%);
+  transition: transform .28s cubic-bezier(.4, 0, .2, 1);
+  z-index: 2001;
+  padding: 18px 16px;
+  overflow-y: auto;
+}
+.cockpit-tdrawer.open {
+  transform: none;
+}
+.cockpit-tdrawer .td-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.cockpit-tdrawer .td-note {
+  font-size: 11px;
+  color: var(--faint);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+.cockpit-tcard {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  background: var(--panel2);
+  cursor: pointer;
+  margin-bottom: 9px;
+  transition: border-color .15s, background .15s;
+  text-align: left;
+  color: inherit;
+}
+.cockpit-tcard:hover {
+  border-color: var(--a40);
+}
+.cockpit-tcard.on {
+  border-color: var(--a40);
+  background: var(--a10);
+}
+.cockpit-tcard .dots {
+  display: flex;
+  gap: 4px;
+}
+.cockpit-tcard .dots i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18);
+}
+.cockpit-tcard .meta b {
+  font-size: 13px;
+  color: var(--text);
+  display: block;
+  font-weight: 600;
+}
+.cockpit-tcard .meta small {
+  font-size: 11px;
+  color: var(--faint);
+}
+.cockpit-tcard .chk {
+  margin-left: auto;
+  color: var(--accent-t);
+  font-weight: 700;
+  font-size: 14px;
+  opacity: 0;
+}
+.cockpit-tcard.on .chk {
+  opacity: 1;
+}
+.cockpit-boom {
+  position: fixed;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: .95;
+  z-index: 9999;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ---------- 折叠侧栏的弹层子菜单（挂在 body 下，不在 sidebar-container 内，必须单独套主题令牌） ---------- */
+.el-menu--vertical .el-menu.el-menu--popup {
+  background-color: var(--panel2) !important;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px !important;
+}
+.el-menu--popup .el-menu-item,
+.el-menu--popup .el-sub-menu__title {
+  color: var(--sub) !important;
+  border-radius: 6px;
+  height: 36px;
+  line-height: 36px;
+}
+.el-menu--popup .el-menu-item:hover,
+.el-menu--popup .el-sub-menu__title:hover {
+  background-color: var(--side-hover) !important;
+  color: var(--text) !important;
+}
+.el-menu--popup .el-menu-item.is-active {
+  background: linear-gradient(90deg, var(--c1t), transparent 75%) !important;
+  color: var(--accent-t) !important;
+  font-weight: 600;
+}
+.el-menu--popup .el-menu-item .svg-icon,
+.el-menu--popup .el-sub-menu__title .svg-icon {
+  color: inherit;
+}
+/* 弹层箭头容器同样收敛 */
+.el-popper.is-pure.is-light.el-menu--vertical .el-icon {
+  color: var(--mut);
+}
+
+/* ---------- 修正：若依 sidebar.scss 在深色主题下把子菜单激活项刷成实心主题色（压过数据舱渐变） ---------- */
+#app .sidebar-container .el-menu .nest-menu .el-menu-item.is-active,
+#app .sidebar-container .el-menu .el-sub-menu .el-menu-item.is-active,
+#app .sidebar-container .el-menu .el-sub-menu .el-sub-menu__title.is-active {
+  background: linear-gradient(90deg, var(--c1t), transparent 75%) !important;
+  color: var(--accent-t) !important;
+  border-radius: 0 !important;
+  font-weight: 600;
+}
+#app .sidebar-container .el-menu .nest-menu .el-menu-item:not(.is-active):hover,
+#app .sidebar-container .el-menu .el-sub-menu .el-menu-item:not(.is-active):hover {
+  background-color: var(--side-hover) !important;
+}
+
+/* ---------- 登录欢迎通知（前端一次性） ---------- */
+.el-notification.welcome-notice {
+  background: var(--panel2) !important;
+  border: 1px solid var(--a25) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35) !important;
+}
+.el-notification.welcome-notice .el-notification__title {
+  color: var(--accent-t) !important;
+  font-weight: 700;
+}
+.el-notification.welcome-notice .el-notification__content {
+  color: var(--sub) !important;
+  line-height: 1.7;
+}
+.el-notification.welcome-notice .el-notification__icon {
+  color: var(--emerald, #34d399) !important;
+}

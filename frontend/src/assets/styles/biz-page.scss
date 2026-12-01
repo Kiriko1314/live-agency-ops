@@ -1,0 +1,70 @@
+/* 业务生成器页统一「数据舱」风（仅作用于 .biz-page，不污染系统管理页；
+   全部走 Element Plus 主题变量，5 套主题自动跟随） */
+.biz-page {
+  .el-card {
+    border-radius: 10px;
+    border: 1px solid var(--el-border-color);
+    background: var(--el-bg-color-overlay, var(--el-bg-color));
+    box-shadow: none !important;
+  }
+
+  .el-card__header {
+    border-bottom: 1px solid var(--el-border-color-lighter);
+    padding: 12px 16px;
+  }
+
+  /* 工具栏按钮 ghost 化：透明底 + 主题色描边 */
+  .el-button--primary.is-plain,
+  .el-button--success.is-plain,
+  .el-button--danger.is-plain,
+  .el-button--warning.is-plain {
+    background: transparent;
+    border-width: 1px;
+  }
+
+  /* 表格：更紧的行距、主题色表头、悬浮行高亮 */
+  .el-table {
+    --el-table-header-bg-color: var(--el-fill-color-light);
+    --el-table-row-hover-bg-color: var(--el-fill-color);
+    font-size: 13px;
+
+    th.el-table__cell {
+      font-weight: 600;
+      color: var(--el-text-color-primary);
+
+      /* 表头锁单行：超宽给省略号，表格横向滚动，不折行 */
+      .cell {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+    }
+
+    .el-table__cell {
+      padding: 7px 0;
+    }
+
+    .el-table__row:hover > .el-table__cell {
+      background-color: var(--el-fill-color) !important;
+    }
+  }
+
+  /* 查询表单：紧凑间距，标签不加粗 */
+  .el-form--inline .el-form-item {
+    margin-right: 16px;
+    margin-bottom: 4px;
+  }
+
+  .el-form-item__label {
+    font-weight: 400;
+    color: var(--el-text-color-regular);
+    /* 防换行：搜索条件标签锁单行，空间不足时靠表单自身换行整体下移 */
+    white-space: nowrap;
+  }
+
+  /* 下拉与输入框高度统一，圆角收敛 */
+  .el-input__wrapper,
+  .el-select__wrapper {
+    border-radius: 6px;
+  }
+}
