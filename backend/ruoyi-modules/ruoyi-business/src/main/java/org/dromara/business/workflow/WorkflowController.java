@@ -307,6 +307,15 @@ public class WorkflowController extends BaseController {
         if (sched == null) {
             throw new ServiceException("关联档期不存在");
         }
+        // 归属守卫：文案的主人必须和档期的主播是同一人，否则等于把 A 主播的合规结论挂到 B 主播的场次上
+        Long matOwner = jdbc.queryForObject(
+            "select owner_id from t_material where material_id=? and deleted=0", Long.class, materialId);
+        Long schedAnchor = jdbc.queryForObject(
+            "select anchor_id from t_schedule where schedule_id=? and deleted=0", Long.class, scheduleId);
+        if (matOwner != null && schedAnchor != null && !matOwner.equals(schedAnchor)) {
+            throw new ServiceException("文案归属与档期主播不一致：文案属于「" + anchorNameOf(matOwner)
+                + "」，档期是「" + anchorNameOf(schedAnchor) + "」的，请改选同一主播的文案或档期");
+        }
         // 幂等：同素材同档期重复批准只更新来源与批准人，不堆重复行
         jdbc.update("""
             insert into t_schedule_material(schedule_id, material_id, request_id, bound_by, bound_by_name, bound_at, deleted)
@@ -314,6 +323,14 @@ public class WorkflowController extends BaseController {
             on duplicate key update request_id=values(request_id), bound_by=values(bound_by),
                                     bound_by_name=values(bound_by_name), bound_at=now(), deleted=0
             """, scheduleId, materialId, requestId, LoginHelper.getUserId(), safeName());
+    }
+
+    private String anchorNameOf(Long anchorId) {
+        try {
+            return jdbc.queryForObject("select name from t_anchor where anchor_id=? and deleted=0", String.class, anchorId);
+        } catch (Exception e) {
+            return "#" + anchorId;
+        }
     }
 
     /**

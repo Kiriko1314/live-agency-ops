@@ -144,9 +144,12 @@
         </el-form-item>
         <el-form-item label="上播档期">
           <el-select v-model="slotDlg.scheduleId" filterable style="width: 100%" placeholder="选择档期">
-            <el-option v-for="s in schedules" :key="s.scheduleId"
+            <el-option v-for="s in filteredSchedules" :key="s.scheduleId"
                        :label="`${s.anchorName || '未归属'} ${fmt(s.slotStart)}`" :value="s.scheduleId" />
           </el-select>
+          <p v-if="slotDlg.materialId && filteredSchedules.length === 0" class="mut" style="margin:6px 0 0">
+            该主播暂无可排档期，请先到周排期为其建档期；后端也会拦下归属不一致的绑定。
+          </p>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -160,13 +163,15 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 import request from '@/utils/request';
 import { ElMessage, ElMessageBox } from 'element-plus';
 import { useUserStore } from '@/store/modules/user';
+import { useRoute } from 'vue-router';
 import { useOverlayDismiss } from '@/utils/useOverlayDismiss';
 
 const userStore = useUserStore();
+const route = useRoute();
 const roles = computed(() => userStore.roles || []);
 const role = computed(() => roles.value.includes('superadmin') || roles.value.includes('admin') ? 'admin' : roles.value.includes('manager') ? 'manager' : roles.value.includes('rechecker') ? 'rechecker' : 'operator');
 const roleLabel = (r: string) => ({ manager: '运营经理', operator: '内容操作员', rechecker: '合规复核员', admin: '超级管理员' }[r] || '未指定');
@@ -292,6 +297,20 @@ const slotDlg = reactive({
   saving: false
 });
 
+/* 归属联动：选了素材后档期只列同一主播的，后端 bindScheduledMaterial 仍有同名守卫兜底 */
+const filteredSchedules = computed(() => {
+  const mid = slotDlg.materialId;
+  if (!mid) return schedules.value;
+  const mat = materials.value.find((m: any) => m.materialId === mid);
+  if (!mat || mat.ownerId == null) return schedules.value;
+  return schedules.value.filter((s: any) => s.anchorId == null || s.anchorId === mat.ownerId);
+});
+watch(() => slotDlg.materialId, () => {
+  if (slotDlg.scheduleId && !filteredSchedules.value.some((s: any) => s.scheduleId === slotDlg.scheduleId)) {
+    slotDlg.scheduleId = null;
+  }
+});
+
 async function openSlotDlg(it: any, mode: 'approve' | 'resubmit') {
   if (!materials.value.length || !schedules.value.length) await loadOptions();
   const pl: any = it.payload || {};
@@ -360,7 +379,17 @@ async function submitCreate() {
   } catch (e: any) { ElMessage.error(e?.msg || '提交失败'); }
   finally { creating.value = false; }
 }
-onMounted(load);
+onMounted(() => {
+  load();
+  // 校准台引用跳转：?prefill=rule 时预填规则变更单（规则词/类型/引用依据）
+  const q = route.query;
+  if (q.prefill === 'rule') {
+    openCreate();
+    create.pattern = String(q.pattern || '');
+    if (q.ruleType) create.ruleType = String(q.ruleType);
+    create.note = String(q.reason || '');
+  }
+});
 </script>
 
 <style scoped>
