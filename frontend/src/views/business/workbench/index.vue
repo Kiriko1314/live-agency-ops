@@ -552,8 +552,11 @@
             <div class="ai-note" v-if="aiResult.note">{{ aiResult.note }}</div>
 
             <div class="ai-polish" v-if="fixText">
+              <el-radio-group size="small" :model-value="aiStyle" @change="setAiStyle">
+                <el-radio-button v-for="s in AI_STYLES" :key="s.key" :value="s.key">{{ s.label }}</el-radio-button>
+              </el-radio-group>
               <el-button size="small" plain :loading="aiPolishLoading" @click="runAiFixDraft(false)">AI 重新生成建议稿</el-button>
-              <span class="ai-hint">AI 整句重写，生成后仍过引擎复审</span>
+              <span class="ai-hint">AI {{ aiScopeLabel }} · {{ aiStyleLabel }}，生成后仍过引擎复审</span>
             </div>
             <div class="ai-polish-error" v-if="aiPolishError">{{ aiPolishError }}</div>
             <div class="ai-polish-result" v-if="aiPolishResult">
@@ -1128,6 +1131,27 @@ const aiAccepted = ref<string[]>([]);
 const aiPolishLoading = ref(false);
 const aiPolishResult = ref<any>(null);
 const aiPolishError = ref('');
+/* AI 建议稿风格三档：硬约束（最小改写/长度忠实/开场禁令）永远在，风格只调语气；按账号记忆 */
+const AI_STYLES = [
+  { key: 'plain', label: '合规平实' },
+  { key: 'light', label: '轻口播' },
+  { key: 'sales', label: '带货直播' },
+];
+const aiStyle = ref<'plain' | 'light' | 'sales'>('light');
+const aiStyleLabel = computed(() => AI_STYLES.find((s) => s.key === aiStyle.value)?.label || '轻口播');
+const aiScopeLabel = computed(() => (aiStyle.value === 'sales' ? '整稿重写' : '最小改写'));
+function setAiStyle(k: any) {
+  const key = String(k);
+  if (!AI_STYLES.some((s) => s.key === key)) return;
+  aiStyle.value = key as 'plain' | 'light' | 'sales';
+  localStorage.setItem('grad_polish_style:last', key);
+  if (userStore.username) localStorage.setItem('grad_polish_style:user:' + userStore.username, key);
+}
+{
+  const saved = localStorage.getItem('grad_polish_style:user:' + (userStore.username || ''))
+    || localStorage.getItem('grad_polish_style:last') || '';
+  if (AI_STYLES.some((s) => s.key === saved)) aiStyle.value = saved as 'plain' | 'light' | 'sales';
+}
 let revealTimers: ReturnType<typeof setTimeout>[] = [];
 let scoreRaf = 0;
 
@@ -1980,7 +2004,7 @@ async function runAiFixDraft(auto = false) {
     ].filter(Boolean).join('、') || '按原文风险处理';
     const pol: any = await request({
       url: '/business/ai/polish', method: 'post', timeout: 120000,
-      data: { content: reviewText.value, draft: fixText.value, focus },
+      data: { content: reviewText.value, draft: fixText.value, focus, style: aiStyle.value },
     });
     const text = pol.data?.text || '';
     if (!text) throw new Error('empty');
@@ -2023,9 +2047,9 @@ function applyAiFix(text: string, review: any, scroll = true) {
   const base = ruleFixPlans.value.length ? ruleFixPlans.value : fixPlans.value;
   const plans = base.filter((p: any) => p.category !== 'AI 建议稿');
   plans.push({
-    round: 0, category: 'AI 建议稿', action: '整稿重写', severity: '低',
+    round: 0, category: 'AI 建议稿', action: '最小改写', severity: '低',
     from: reviewText.value, to: text,
-    reason: 'AI 整句重写，已通过现有引擎复审',
+    reason: `AI ${aiScopeLabel.value}（${aiStyleLabel.value}），已通过现有引擎复审`,
     clause: '',
   });
   fixSource.value = 'ai';

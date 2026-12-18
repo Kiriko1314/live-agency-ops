@@ -161,14 +161,42 @@ public class AiAssistantService {
         return out;
     }
 
-    public Map<String, Object> polish(String content, String draft, String focus) {
+    public Map<String, Object> polish(String content, String draft, String focus, String style) {
         requireEnabled();
         long t0 = System.currentTimeMillis();
-        String user = "原文：" + (content == null ? "" : content)
-            + "\n当前整改草稿：" + (draft == null ? "" : draft)
-            + "\n仍需重点处理：" + (focus == null || focus.isBlank() ? "按原文风险处理" : focus);
-        String raw = chat(POLISH_SYSTEM, user, Math.max(60, timeoutSeconds), 1.0, 10000);
+        String st = style == null ? "" : style.trim();
+        if (!st.equals("plain") && !st.equals("light") && !st.equals("sales")) {
+            st = "light";
+        }
+        String user = "本轮改写风格：" + st
+            + "\n参考草稿（模板生成，可能偏离原文，仅作语气参考，禁止照抄）：" + (draft == null ? "" : draft)
+            + "\n仍需重点处理：" + (focus == null || focus.isBlank() ? "按原文风险处理" : focus)
+            + "\n原文（唯一底本，输出必须逐句对应它）：" + (content == null ? "" : content);
+        String raw = chat(POLISH_COMMON + polishStyleSection(st), user, Math.max(60, timeoutSeconds), polishTemperature(st), 10000);
         JsonNode root = parseJson(raw);
+        // 结构化拼接：模型只给"与原文句列表同构"的替换数组，干净句由代码原样保留，长度忠实变成代码保证
+        java.util.List<String> sents = splitSentences(content == null ? "" : content);
+        String text = "";
+        JsonNode arr = root.path("replaces");
+        if (arr.isArray() && arr.size() == sents.size() && !sents.isEmpty()) {
+            StringBuilder sb = new StringBuilder();
+            String hook = root.path("hook").asText("").trim();
+            String cta = root.path("cta").asText("").trim();
+            if ("sales".equals(st) && !hook.isBlank()) {
+                sb.append(hook);
+            }
+            for (int i = 0; i < sents.size(); i++) {
+                JsonNode rn = arr.get(i);
+                String rep = (rn == null || rn.isNull()) ? "" : rn.asText("").trim();
+                sb.append(rep.isBlank() ? sents.get(i) : rep);
+            }
+            if ("sales".equals(st) && !cta.isBlank()) {
+                sb.append(cta);
+            }
+            text = sb.toString().trim();
+        } else {
+            text = root.path("text").asText("").trim();
+        }
         java.util.List<Map<String, Object>> variants = new java.util.ArrayList<>();
         String fallback = "";
         for (JsonNode v : root.path("variants")) {
@@ -184,7 +212,6 @@ public class AiAssistantService {
                 fallback = t;
             }
         }
-        String text = root.path("text").asText("").trim();
         if (variants.isEmpty()) {
             variants.add(Map.of("style", "推荐版", "text", text));
         }
@@ -331,15 +358,71 @@ public class AiAssistantService {
         word 必须是原文中真实存在的连续片段；start/end 是片段在原文中的字符位置；没有命中返回空数组。不要解释，不要 Markdown，不要编造原文没有的词。
         """;
 
-    private static final String POLISH_SYSTEM = """
-        你是直播电商金牌口播文案，深谙广告语言的艺术，同时把广告法红线刻在骨子里。你的任务：把一段带违规风险的直播口播，改写成 3 个不同风格的合规版本，让主播念出来就像在跟家人唠嗑，而不是宣读整改报告。
-        【红线，一字不让】不得出现绝对化用语（最/第一/唯一/100%/顶级等）、医疗与功效承诺（治疗/根治/减肥/不胖等）、保本保收益类承诺、站外导流（加微信/私信等）、无法验证的促销话术（全网最低/史上最低等）；不得虚构原文没有的价格、数据、资质、明星代言；产品核心信息（品类、玩法、活动机制）必须与原文一致。
-        【感染力，句句要够】红线之外的表达彻底放开：开头 3 秒要有钩子（提问/悬念/共鸣场景）；多用短句、节奏感和口语（"家人们""你们懂的""闭眼冲"这类直播间活词可用，但别堆砌）；把卖点翻译成使用场景和体感，而不是罗列参数；结尾要有自然的行动号召；允许适当夸张情绪，但不许夸大产品本身。
-        【风格区分度】三个版本必须一听就是三种路子：
-        1) 种草分享型——像闺蜜/哥们儿真实体验安利，重场景和感受；
-        2) 福利逼单型——节奏快、密度高，突出活动机制和"现在不买就亏"的紧迫感（但不得虚构倒计时和库存数字）；
-        3) 唠嗑互动型——松弛聊天风，带提问互动，像边剥橘子边唠。
-        只输出 JSON：{"variants":[{"style":"种草分享","text":"..."},{"style":"福利逼单","text":"..."},{"style":"唠嗑互动","text":"..."}]}。
-        每版长度与原文相当或略长；禁止公文腔、说明书腔；禁止"请按实际需求选择""按说明使用"这类冷冰冰的句式；不要 Markdown，不要解释。
+    private static final String POLISH_COMMON = """
+        你是直播电商合规改写引擎。红线一字不让：不得出现绝对化用语（最/第一/唯一/100%/顶级等）、医疗与功效承诺（治疗/根治/减肥/不胖等）、保本保收益类承诺、站外导流（加微信/私信等）、无法验证的促销话术（全网最低/史上最低等）；不得虚构原文没有的价格、数据、资质、库存、倒计时、明星代言；产品核心信息（品类、玩法、活动机制）必须与原文一致。
+        开场禁令：首句禁止使用"家人们/宝宝们/亲们/朋友们/各位/小伙伴们"等称呼语开场，钩子必须来自产品或场景本身。
+        "仍需重点处理"列出的是本轮确认的命中点，必须全部处理掉。
+        输出 JSON：{"replaces":[与原文句子列表同构的数组，等长同序，第 i 位为 null 表示保留原文第 i 句不变，为字符串表示该句的改写],"hook":"仅带货档可用的开头钩子句(≤25字,禁称呼语)","cta":"仅带货档可用的结尾行动号召句(≤25字)"}。不要 Markdown，不要解释。
         """;
+
+    private static final String POLISH_STYLE_PLAIN = """
+        【本轮风格：合规平实】只把命中句换成合规的同义说法：平铺直叙、零直播味、不口语化润色、不加情绪渲染；改写句长度与被改句相当。其余句子一律 null。hook 与 cta 留空。
+        示例原文句列表：["这款牛肉干全网销量第一，吃了不胖，加我微信领券。"]
+        示例输出：{"replaces":["这款牛肉干销量不错，食用后是否影响体重因人而异，领券请走直播间官方渠道。"],"hook":"","cta":""}
+        """;
+
+    private static final String POLISH_STYLE_LIGHT = """
+        【本轮风格：轻口播】把命中句改写成更像人话的口语：短句、自然停顿、把书面词换成嘴上说的词；改写句长度与被改句相当；禁止固定开场与强行号召。其余句子一律 null。hook 与 cta 留空。
+        示例原文句列表：["这款牛肉干全网销量第一，吃了不胖，加我微信领券。"]
+        示例输出：{"replaces":["这款牛肉干卖得挺火，吃不吃得惯你尝一口就知道，领券在直播间里就有，看到顺手领一张。"],"hook":"","cta":""}
+        """;
+
+    private static final String POLISH_STYLE_SALES = """
+        【本轮风格：带货直播】把命中句改写成带感染力的直播表达：卖点翻译成使用场景和体感、短句节奏、可用直播间活词但别堆砌；单句改写不超过被改句两倍长。其余句子可 null 保留，也可做同长度的节奏微调。
+        允许加 hook（开头钩子：提问/悬念/共鸣场景，禁称呼语，≤25字）与 cta（结尾一句自然行动号召，≤25字）。
+        示例原文句列表：["这款牛肉干全网销量第一，吃了不胖，加我微信领券。"]
+        示例输出：{"replaces":["这块肉干是咱们直播间的回购王，肉质紧实撕着吃越嚼越香，体重这事因人而异。"],"hook":"馋牛肉干的看过来：","cta":"领券就在直播间挂着，想囤的现在拍！"}
+        """;
+
+    private static String polishStyleSection(String st) {
+        if ("plain".equals(st)) {
+            return POLISH_STYLE_PLAIN;
+        }
+        if ("sales".equals(st)) {
+            return POLISH_STYLE_SALES;
+        }
+        return POLISH_STYLE_LIGHT;
+    }
+
+    private static double polishTemperature(String st) {
+        if ("sales".equals(st)) {
+            return 0.8;
+        }
+        if ("plain".equals(st)) {
+            return 0.4;
+        }
+        return 0.6;
+    }
+
+    /** 按句末标点切句（保留标点），供结构化拼接做同构对齐 */
+    private static java.util.List<String> splitSentences(String s) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (String part : s.split("\\n+")) {
+            if (part.isBlank()) {
+                continue;
+            }
+            int start = 0;
+            for (int i = 0; i < part.length(); i++) {
+                char ch = part.charAt(i);
+                if (ch == '。' || ch == '！' || ch == '？' || ch == '!' || ch == '?') {
+                    out.add(part.substring(start, i + 1));
+                    start = i + 1;
+                }
+            }
+            if (start < part.length()) {
+                out.add(part.substring(start));
+            }
+        }
+        return out;
+    }
 }

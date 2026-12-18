@@ -43,7 +43,8 @@ public class AiAssistantController extends BaseController {
         return R.ok(ai.polish(
             String.valueOf(body.getOrDefault("content", "")),
             String.valueOf(body.getOrDefault("draft", "")),
-            String.valueOf(body.getOrDefault("focus", ""))
+            String.valueOf(body.getOrDefault("focus", "")),
+            String.valueOf(body.getOrDefault("style", "light"))
         ));
     }
 }

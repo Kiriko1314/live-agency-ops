@@ -151,3 +151,10 @@ cd frontend && npm install && npm run dev                         # 8081，接�
 基于 [RuoYi-Vue-Plus](https://gitee.com/dromara/RuoYi-Vue-Plus)（MIT）与 [plus-ui](https://gitee.com/JavaLionLi/plus-ui) 构建，脚手架部分版权归 dromara 原作者；`ruoyi-business` 模块、前端 `views/business`、`database/` 为本项目独立实现。本项目是本科毕业设计课题，但按真实机构运营流程设计，数据全部为合成种子数据，不含任何真实机构、主播或用户信息。
 
 **关于许可**：本仓库公开托管，仅用于个人作品集展示，**未授予任何开源许可**。除 `backend/LICENSE` 与 `frontend/LICENSE` 所覆盖的上游脚手架部分（MIT）外，本项目自研代码的著作权归作者所有，未经许可不得再分发、转让或用于商业用途。This repository is public for portfolio purposes only; no open-source license is granted for the code written in this project.
+## 安全与密钥说明
+
+- `frontend/.env.*` 中的 RSA 公私钥对为 **RuoYi-Vue-Plus 脚手架自带演示值**（与上游公开仓库相同），仅用于演示接口加解密链路；生产环境应重新生成密钥对且私钥仅存服务端。
+- `application.yml` 的 `sa-token jwt-secret-key` 默认兜底值仅服务本地演示零配置启动；生产必须经 `JWT_SECRET_KEY` 注入高熵密钥。
+- 数据库与 SnailJob 凭据一律环境变量注入（`MYSQL_USERNAME` / `MYSQL_PASSWORD` / `SNAILJOB_TOKEN`）；第三方登录（justauth）段的 `client-secret` 为脱敏占位符，本项目未启用第三方登录。
+- `backend/ruoyi-admin/src/main/resources/ip2region_v4.xdb` 为脚手架自带 IP 离线库（约 10MB），入库仅为演示开箱即用，非业务数据。
+- 仓库内 `seed.sql` / 迁移脚本中的主播、客户、证照等数据均为合成演示数据，不含真实个人信息。

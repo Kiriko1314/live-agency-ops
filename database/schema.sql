@@ -295,7 +295,7 @@ CREATE TABLE `t_material` (
   PRIMARY KEY (`material_id`),
   KEY `idx_material_owner` (`owner_id`),
   KEY `idx_material_simhash` (`simhash`)
-) ENGINE=InnoDB AUTO_INCREMENT=2125435559874748418 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='内容素材';
+) ENGINE=InnoDB AUTO_INCREMENT=2133747100423884803 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='内容素材';
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `t_notice`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -310,7 +310,7 @@ CREATE TABLE `t_notice` (
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `idx_role_time` (`target_role`,`created_at`)
-) ENGINE=InnoDB AUTO_INCREMENT=2026112900000180015 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='消息中心通知';
+) ENGINE=InnoDB AUTO_INCREMENT=2026112900000180018 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='消息中心通知';
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `t_notice_read`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -490,7 +490,7 @@ CREATE TABLE `t_review_round` (
   PRIMARY KEY (`round_id`),
   KEY `idx_task` (`task_id`),
   KEY `idx_material` (`material_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=59 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='审查轮次快照';
+) ENGINE=InnoDB AUTO_INCREMENT=69 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='审查轮次快照';
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `t_review_task`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -523,7 +523,7 @@ CREATE TABLE `t_review_task` (
   PRIMARY KEY (`task_id`),
   KEY `idx_task_material` (`material_id`),
   KEY `idx_task_status` (`status`)
-) ENGINE=InnoDB AUTO_INCREMENT=2125435559874748419 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='审查任务';
+) ENGINE=InnoDB AUTO_INCREMENT=2133747100486799362 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='审查任务';
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `t_review_trace`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -543,7 +543,7 @@ CREATE TABLE `t_review_trace` (
   `update_time` datetime DEFAULT NULL,
   PRIMARY KEY (`trace_id`),
   KEY `idx_trace_task` (`task_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2127238392722796548 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='审查留痕(追加型)';
+) ENGINE=InnoDB AUTO_INCREMENT=2133748061888385029 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='审查留痕(追加型)';
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `t_rule`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -569,7 +569,7 @@ CREATE TABLE `t_rule` (
   PRIMARY KEY (`rule_id`),
   KEY `idx_rule_pack` (`pack_id`),
   KEY `idx_rule_type` (`type`)
-) ENGINE=InnoDB AUTO_INCREMENT=2123346532325490690 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='规则';
+) ENGINE=InnoDB AUTO_INCREMENT=2123346532325490691 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='规则';
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `t_rule_pack`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -652,7 +652,7 @@ CREATE TABLE `t_score_detail` (
   `update_time` datetime DEFAULT NULL,
   PRIMARY KEY (`detail_id`),
   KEY `idx_score_anchor` (`anchor_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2125435560201904132 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='画像评分明细(追加型)';
+) ENGINE=InnoDB AUTO_INCREMENT=2133747101472460802 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='画像评分明细(追加型)';
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `t_selection_plan`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -780,7 +780,7 @@ CREATE TABLE `t_violation` (
   KEY `idx_viol_task` (`task_id`),
   KEY `idx_viol_type` (`type`),
   KEY `idx_viol_clause` (`clause_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=2127238392857014274 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='违规项';
+) ENGINE=InnoDB AUTO_INCREMENT=2133748061997436933 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='违规项';
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `t_workflow_action`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
@@ -797,7 +797,7 @@ CREATE TABLE `t_workflow_action` (
   `created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`action_id`),
   KEY `idx_wf_action_request` (`request_id`)
-) ENGINE=InnoDB AUTO_INCREMENT=14 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='流程动作时间线';
+) ENGINE=InnoDB AUTO_INCREMENT=15 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='流程动作时间线';
 /*!40101 SET character_set_client = @saved_cs_client */;
 DROP TABLE IF EXISTS `t_workflow_request`;
 /*!40101 SET @saved_cs_client     = @@character_set_client */;
